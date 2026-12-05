@@ -4,14 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Practice 한글!</title>
-    <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.js" />
-    <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
-    <style>
-      body { font-family: sans-serif; max-width: 500px; margin: 40px auto; padding: 20px; }
-      .hangul { font-size: 32px; font-weight: bold; margin: 15px 0; }
-      input, button { padding: 8px 12px; font-size: 16px; }
-      #feedback { margin-top: 15px; font-size: 18px; }
-    </style>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <h1>Test your Hangul skills!</h1>
@@ -20,81 +13,12 @@
     <div id="word-display" class="hangul"></div>
 
     <input type="text" id="roma-input" placeholder="Type romanization..." />
-    <button id="submit-btn" py-click="check_answer">Check!</button>
-    <button id="next-btn" py-click="next_word" style="display:none;">Next Word</button>
-    <button id="restart-btn" py-click="restart_quiz" style="display:none;">Play Again</button>
+    <button id="submit-btn" onclick="check_answer(event)">Check!</button>
+    <button id="next-btn" onclick="next_word(event)" style="display:none;">Next Word</button>
+    <button id="restart-btn" onclick="restart_quiz(event)" style="display:none;">Play Again</button>
 
     <div id="feedback"></div>
 
-    <script type="py">
-      from pyscript import document
-
-      words = {
-          '안녕': ['annyeong', 'Hello'],
-          '안녕히': ['annyeonghi', 'Goodbye'],
-          '물': ['mul', 'Water'],
-          '고양이': ['goyangi', 'Cat'],
-          '고기': ['gogi', 'Meat'],
-          '감사합니다': ['gamsahamnida', 'Thank you'],
-          '네': ['ne', 'Yes'],
-          '아니요': ['aniyo', 'No'],
-          '실례합니다': ['sillehamnida', 'Excuse me']
-      }
-
-      # Convert dictionary keys to a list so we can step through them one by one
-      word_list = list(words.keys())
-      current_index = 0
-
-      def show_word():
-          han = word_list[current_index]
-          document.querySelector("#prompt").innerText = f"Type the romanization of ({current_index + 1}/{len(word_list)}):"
-          document.querySelector("#word-display").innerText = han
-          document.querySelector("#roma-input").value = ""
-          document.querySelector("#feedback").innerText = ""
-          
-          document.querySelector("#submit-btn").style.display = "inline-block"
-          document.querySelector("#next-btn").style.display = "none"
-
-      def check_answer(event):
-          han = word_list[current_index]
-          roma = document.querySelector("#roma-input").value.strip().lower()
-          feedback_el = document.querySelector("#feedback")
-
-          if roma != words[han][0]:
-              feedback_el.innerText = "Incorrect. Try again!"
-              feedback_el.style.color = "red"
-          else:
-              definition = words[han][1]
-              feedback_el.innerText = f"Correct!\nDefinition: {definition}"
-              feedback_el.style.color = "green"
-              
-              # Hide Submit and show Next Word so they can read the definition
-              document.querySelector("#submit-btn").style.display = "none"
-              document.querySelector("#next-btn").style.display = "inline-block"
-
-      def next_word(event):
-          global current_index
-          current_index += 1
-
-          if current_index < len(word_list):
-              show_word()
-          else:
-              document.querySelector("#prompt").innerText = "Quiz Complete! Great job!"
-              document.querySelector("#word-display").innerText = "🎉"
-              document.querySelector("#roma-input").style.display = "none"
-              document.querySelector("#next-btn").style.display = "none"
-              document.querySelector("#feedback").innerText = ""
-              document.querySelector("#restart-btn").style.display = "inline-block"
-
-      def restart_quiz(event):
-          global current_index
-          current_index = 0
-          document.querySelector("#roma-input").style.display = "inline-block"
-          document.querySelector("#restart-btn").style.display = "none"
-          show_word()
-
-      # Start the quiz
-      show_word()
-    </script>
+    <script src="core.js"></script>
   </body>
 </html>
