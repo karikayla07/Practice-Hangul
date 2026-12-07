@@ -13,9 +13,13 @@ const words = {
 // Convert dictionary keys to a list so we can step through them one by one
 const word_list = Object.keys(words);
 let current_index = 0;
+let wrong = 0;
+
 
 function show_word() {
     const han = word_list[current_index];
+    wrong = 0;
+    
     document.querySelector("#prompt").innerText = `Type the romanization of (${current_index + 1}/${word_list.length}):`;
     document.querySelector("#word-display").innerText = han;
     document.querySelector("#roma-input").value = "";
@@ -29,10 +33,23 @@ function check_answer(event) {
     const han = word_list[current_index];
     const roma = document.querySelector("#roma-input").value.trim().toLowerCase();
     const feedback_el = document.querySelector("#feedback");
-
+    
     if (roma !== words[han][0]) {
-        feedback_el.innerText = "Incorrect. Try again!";
-        feedback_el.style.color = "red";
+        wrong++;
+        
+        if (wrong>=3){
+            const correctRoma = words[han][0];
+            const definition = words[han][1];
+            feedback_el.innerText = 'So close! The answer is:"${correctRoma}."\nDefinition:${definition}';
+            feedback_el.style.color = "yellow";
+
+            document.querySelector("#submit-btn").style.display="none";
+            document.querySelector("#next-btn").style.display="inline-block";
+
+
+        } else {
+            feedback_el.innerText = "Incorrect. Try again!";
+            feedback_el.style.color = "red";
     } else {
         const definition = words[han][1];
         feedback_el.innerText = `Correct!\nDefinition: ${definition}`;
