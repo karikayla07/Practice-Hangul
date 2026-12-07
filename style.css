@@ -9,7 +9,7 @@ body {
     max-width: 600px;
     margin: 0 auto;
     padding: 2rem;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #FFC9C9;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -136,6 +136,6 @@ button:active {
 #feedback[style*="color: green"] {
     color: #ccffcc;
     font-weight: 700;
-    background: rgba(34, 197, 94, 0.2);
+    background: white;
     border-color: rgba(34, 197, 94, 0.3);
 }
