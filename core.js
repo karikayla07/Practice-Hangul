@@ -37,19 +37,18 @@ function check_answer(event) {
     if (roma !== words[han][0]) {
         wrong++;
         
-        if (wrong>=3){
+        if (wrong>=3) {
             const correctRoma = words[han][0];
             const definition = words[han][1];
-            feedback_el.innerText = 'So close! The answer is:"${correctRoma}."\nDefinition:${definition}';
+            feedback_el.innerText = `So close! The answer is: "${correctRoma}".\nDefinition: ${definition}`;
             feedback_el.style.color = "yellow";
 
             document.querySelector("#submit-btn").style.display="none";
             document.querySelector("#next-btn").style.display="inline-block";
-
-
         } else {
             feedback_el.innerText = "Incorrect. Try again!";
             feedback_el.style.color = "red";
+        }
     } else {
         const definition = words[han][1];
         feedback_el.innerText = `Correct!\nDefinition: ${definition}`;
