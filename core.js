@@ -67,7 +67,6 @@ function next_word(event) {
         show_word();
     } else {
         document.querySelector("#prompt").innerText = "Quiz Complete! Great job!";
-        document.querySelector("#word-display").innerText = "🎉";
         document.querySelector("#roma-input").style.display = "none";
         document.querySelector("#next-btn").style.display = "none";
         document.querySelector("#feedback").innerText = "";
