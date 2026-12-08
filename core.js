@@ -11,9 +11,16 @@ const words = {
 };
 
 // Convert dictionary keys to a list so we can step through them one by one
-const word_list = Object.keys(words);
+let word_list = Object.keys(words);
 let current_index = 0;
 let wrong = 0;
+
+function shuffle(){
+    for (let i = word_list.length - 1; i>0; i--){
+        const j = Math.floor(Math.random() * (i+1));
+        [word_list[i],word_list[j]] = [word_list[j],word_list[i]];
+    }
+}
 
 
 function show_word() {
@@ -69,6 +76,7 @@ function next_word(event) {
         show_word();
     } else {
         document.querySelector("#prompt").innerText = "Quiz Complete! Great job!";
+        document.querySelector("#word-display").innerText = "";
         document.querySelector("#roma-input").style.display = "none";
         document.querySelector("#next-btn").style.display = "none";
         document.querySelector("#feedback").innerText = "";
