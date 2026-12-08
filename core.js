@@ -20,7 +20,7 @@ function show_word() {
     const han = word_list[current_index];
     wrong = 0;
     
-    document.querySelector("#prompt").innerText = `Type the romanization of ):`;
+    document.querySelector("#prompt").innerText = `Type the romanization of :`;
     document.querySelector("#word-display").innerText = han;
     document.querySelector("#roma-input").value = "";
     document.querySelector("#feedback").innerText = "";
@@ -42,7 +42,7 @@ function check_answer(event) {
         if (wrong>=3) {
             const correctRoma = words[han][0];
             const definition = words[han][1];
-            feedback_el.innerText = `So close! The answer is: "${correctRoma}".\nDefinition: ${definition}`;
+            feedback_el.innerText = `Practice this one! The answer is: "${correctRoma}".\nDefinition: ${definition}`;
             feedback_el.style.color = "yellow";
 
             document.querySelector("#submit-btn").style.display="none";
