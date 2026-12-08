@@ -87,10 +87,12 @@ function next_word(event) {
 function restart_quiz(event) {
     current_index = 0;
     wrong = 0;
+    shuffle();
     document.querySelector("#roma-input").style.display = "inline-block";
     document.querySelector("#restart-btn").style.display = "none";
     show_word();
 }
 
 // Start the quiz
+shuffle();
 show_word();
