@@ -20,7 +20,7 @@ function show_word() {
     const han = word_list[current_index];
     wrong = 0;
     
-    document.querySelector("#prompt").innerText = `Type the romanization of (${current_index + 1}/${word_list.length}):`;
+    document.querySelector("#prompt").innerText = `Type the romanization of ):`;
     document.querySelector("#word-display").innerText = han;
     document.querySelector("#roma-input").value = "";
     document.querySelector("#feedback").innerText = "";
@@ -30,6 +30,8 @@ function show_word() {
 }
 
 function check_answer(event) {
+    if (event) event.preventDefault();
+    
     const han = word_list[current_index];
     const roma = document.querySelector("#roma-input").value.trim().toLowerCase();
     const feedback_el = document.querySelector("#feedback");
