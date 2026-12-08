@@ -121,7 +121,7 @@ button:active {
     font-weight: 500;
     min-height: 2rem;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    background: rgba(102, 126, 234, 0.1);
+    background: white;
     border-radius: 8px;
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -129,7 +129,7 @@ button:active {
 #feedback[style*="color: red"] {
     color: #ffcccc;
     font-weight: 700;
-    background: rgba(220, 38, 38, 0.2);
+    background: white;
     border-color: rgba(220, 38, 38, 0.3);
 }
 
